@@ -13,7 +13,7 @@
     --black: #0e0e0e;
     --white: #f5f2ee;
     --warm: #c8b89a;
-    --mid: #6b6457;
+    --mid: #a39a88;
     --accent: #b8956a;
   }
 
@@ -121,6 +121,18 @@
     opacity: 0;
     animation: fadeIn 1s ease 1s forwards;
   }
+
+  /* PHOTOS */
+  .hero-photo, .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero-photo img { object-fit: cover; object-position: 50% 60%; }
+  .hero::before { z-index: 1; background: linear-gradient(to right, rgba(14,14,14,0.45), transparent 65%), linear-gradient(to top, rgba(14,14,14,0.94) 0%, rgba(14,14,14,0.72) 38%, rgba(14,14,14,0.15) 75%, rgba(14,14,14,0.35) 100%); }
+  .hero > div, .hero-sub { z-index: 2; }
+  .hero > div:not(.line-deco) { position: relative; }
+  .hero .hero-label { color: var(--warm); }
+  .hero .hero-sub { color: rgba(245,242,238,0.85); }
+  .disc-photo { display: block; width: calc(100% + 4rem); max-width: none; margin: -2.5rem -2rem 2rem; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+  .intro-photo { display: block; width: 100%; height: auto; margin-top: 5rem; aspect-ratio: 21 / 9; object-fit: cover; object-position: 50% 18%; }
+  .band-photo { display: block; width: 100%; height: clamp(260px, 50vw, 680px); object-fit: cover; object-position: 50% 65%; }
 
   /* SECTION BASE */
   section { padding: 7rem 4rem; }
@@ -440,6 +452,9 @@
     .license-option { flex-direction: column; gap: 0.5rem; }
     .license-desc { text-align: left; }
   }
+  @media (max-width: 900px) {
+    .hero { flex-direction: column; align-items: flex-start; justify-content: flex-end; }
+  }
   @media (max-width: 580px) {
     .disc-grid, .how-grid { grid-template-columns: 1fr; }
   }
@@ -454,6 +469,10 @@
 
 <!-- HERO -->
 <section class="hero">
+  <picture class="hero-photo">
+    <source media="(max-width: 580px)" srcset="images/hero-panel-audience-mobile.jpg">
+    <img src="images/hero-panel-audience.jpg" width="2000" height="1125" fetchpriority="high" alt="Panel discussion on stage in front of a full auditorium, seen from behind the speakers">
+  </picture>
   <div>
     <p class="hero-label">Commercial Photography · Los Angeles</p>
     <h1 class="hero-title">
@@ -488,6 +507,7 @@
       </p>
     </div>
   </div>
+  <img class="intro-photo" src="images/corporate-workshop.jpg" width="1400" height="933" loading="lazy" alt="Team working around a table during a corporate workshop">
 </section>
 
 <!-- DISCIPLINES -->
@@ -495,31 +515,37 @@
   <p class="section-label">What I shoot</p>
   <div class="disc-grid">
     <div class="disc-item">
+      <img class="disc-photo" src="images/corporate-event-speaker.jpg" width="1200" height="800" loading="lazy" alt="Speaker at a clear podium addressing a seated audience at a Los Angeles event">
       <div class="disc-number">01</div>
       <div class="disc-name">Events</div>
       <div class="disc-desc">Product launches, brand activations, galas, conferences. Fast turnaround, zero drama.</div>
     </div>
     <div class="disc-item">
+      <img class="disc-photo" src="images/corporate-executive-portrait.jpg" width="1200" height="800" loading="lazy" alt="Executive in a grey blazer gesturing while speaking in a meeting room">
       <div class="disc-number">02</div>
       <div class="disc-name">Corporate & Headshots</div>
       <div class="disc-desc">Executive portraits, team photography, and brand-consistent headshot days for companies.</div>
     </div>
     <div class="disc-item">
+      <img class="disc-photo" src="images/food-cocktails.jpg" width="1200" height="801" loading="lazy" alt="Cocktails with dried citrus and wood-fired dishes on a restaurant table">
       <div class="disc-number">03</div>
       <div class="disc-name">Food & Beverage</div>
       <div class="disc-desc">Restaurants, brands, menus, and packaged goods. Hero shots that make people hungry.</div>
     </div>
     <div class="disc-item">
+      <img class="disc-photo" src="images/gold-cuff-jewelry.jpg" width="1200" height="800" loading="lazy" alt="Engraved gold cuff bracelet on a wet reflective surface">
       <div class="disc-number">04</div>
       <div class="disc-name">Product</div>
       <div class="disc-desc">E-commerce, packaging, lifestyle. Clean, consistent, and optimized for every platform.</div>
     </div>
     <div class="disc-item">
+      <img class="disc-photo" src="images/luxury-bar-interior.jpg" width="1200" height="800" loading="lazy" alt="Dark wood and brass bar with leather stools and a backlit wine wall">
       <div class="disc-number">05</div>
       <div class="disc-name">Interiors & Architecture</div>
       <div class="disc-desc">Hotels, offices, retail spaces, hospitality. Spaces that sell themselves.</div>
     </div>
     <div class="disc-item">
+      <img class="disc-photo" src="images/classic-mercedes-palms.jpg" width="1200" height="800" loading="lazy" alt="Classic gold Mercedes convertible parked in front of palm trees">
       <div class="disc-number">06</div>
       <div class="disc-name">Automotive</div>
       <div class="disc-desc">Dealerships, launches, editorial features, and luxury brand campaigns. Studio and location.</div>
@@ -594,6 +620,9 @@
     </div>
   </div>
 </section>
+
+<!-- PHOTO BAND -->
+<img class="band-photo" src="images/outdoor-talk-garden.jpg" width="2000" height="1000" loading="lazy" alt="Outdoor talk in a garden at sunset with a seated audience">
 
 <!-- RETAINER -->
 <section>
